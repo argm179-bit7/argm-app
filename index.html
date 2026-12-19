@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#163b5c"><title>المكتب الذكي</title>
+<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer>window.addEventListener('load',()=>{if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'});</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">م</div><div><b>المكتب الذكي</b><small>مساعدك للأعمال المكتبية</small></div></div>
+  <div class="header-actions"><span class="local-tag">● حفظ محلي على جهازك</span><button id="installApp" class="install-app" type="button" hidden>تثبيت التطبيق</button></div>
+</header>
+<main>
+  <section class="welcome">
+    <div><p class="eyebrow">مساحة العمل الخاصة بك</p><h1>أنجز مستنداتك بسهولة.</h1><p>ارفع ملف Word أو Excel أو PDF، ثم اختر المهمة التي تريد تنفيذها.</p></div>
+    <div class="welcome-icon">▤</div>
+  </section>
+  <section class="workspace">
+    <div class="section-head"><div><h2>ملف جديد</h2><p>اختر مستنداً من جهازك للبدء</p></div><span class="step">01 / رفع الملف</span></div>
+    <label class="dropzone" id="dropzone">
+      <input id="fileInput" type="file" accept=".docx,.xlsx,.xls,.pdf,.png,.jpg,.jpeg,.txt" hidden>
+      <div class="upload-icon">↑</div><b>اضغط لاختيار ملف أو اسحبه إلى هنا</b>
+      <span>Word · Excel · PDF · صور المستندات</span>
+      <small>الملفات تبقى على جهازك في هذه النسخة التجريبية.</small>
+    </label>
+    <div id="filePanel" class="file-panel hidden">
+      <div class="file-symbol" id="fileSymbol">PDF</div>
+      <div class="file-meta"><b id="fileName"></b><small id="fileSize"></small></div>
+      <button class="ghost" id="removeFile">إزالة</button>
+    </div>
+  </section>
+  <section class="workspace">
+    <div class="section-head"><div><h2>ماذا تريد أن تفعل؟</h2><p>حدد نوع المهمة بعد رفع الملف</p></div><span class="step">02 / المهمة</span></div>
+    <div class="task-grid">
+      <button class="task" data-task="edit"><span class="task-icon blue">✎</span><b>تعديل بيانات</b><small>استبدال أسماء أو أرقام أو نصوص</small></button>
+      <button class="task" data-task="rebuild"><span class="task-icon violet">▦</span><b>إنشاء نموذج مشابه</b><small>إعادة بناء نموذج من ملف أو صورة</small></button>
+      <button class="task" data-task="extract"><span class="task-icon green">⇩</span><b>استخراج البيانات</b><small>قراءة النصوص والجداول</small></button>
+      <button class="task" data-task="convert"><span class="task-icon orange">⇄</span><b>تحويل الصيغة</b><small>تجهيز نسخة بصيغة أخرى</small></button>
+    </div>
+    <label class="field-label" for="instruction">اكتب تعليماتك بالتفصيل</label>
+    <textarea id="instruction" rows="4" placeholder="مثال: استبدل اسم حسين ناصر بإبراهيم علي صالح المرزوقي، وحافظ على تنسيق الجدول والخطوط."></textarea>
+    <button class="ghost" id="readBtn" type="button">قراءة الملف ومعاينته</button>\n    <div id="preview" class="preview hidden"><div class="preview-head"><b>معاينة النص المستخرج</b><button class="ghost" id="copyText" type="button">نسخ النص</button><button class="ghost" id="ocrBtn" type="button">OCR للصورة/PDF المصور</button><button class="ghost" id="exportPdf" type="button">تصدير النص إلى PDF</button></div><pre id="previewText"></pre></div>\n    <button class="primary" id="startBtn">تجهيز طلب التعديل <span>←</span></button>
+    <p id="status" class="status" role="status">ارفع ملفاً أولاً، ثم اختر المهمة واكتب تعليماتك.</p>
+  </section>
+  <section class="workspace">
+    <div class="section-head"><div><h2>ملفاتك الأخيرة</h2><p>قائمة الملفات التي اخترتها في هذه الجلسة</p></div></div>
+    <div id="recent" class="empty">لا توجد ملفات بعد.</div>
+  </section>
+  <footer>المكتب الذكي · نسخة أولية قيد التطوير</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
